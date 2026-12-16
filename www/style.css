@@ -48,6 +48,14 @@ button {
 	flex-flow: row;
 	height: 100%;
 	overflow-y: hidden;
+
+}
+#addresses {
+	display: flex;
+	width: 8em;
+}
+.top-row {
+	flex-direction: row;
 }
 
 .panel {
@@ -194,11 +202,11 @@ button {
 	border: 1px dashed var(--border);
 }
 
-#bytes, #log, #asm {
+#bytes, #log, #asm, #addresses {
     border: 3px solid var(--border);
 }
 
-#bytes {
+#bytes, #addresses {
 	background: var(--bytes);
 	color: var(--text);
 }

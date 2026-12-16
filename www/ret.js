@@ -353,6 +353,9 @@ const ret = {
 		let then = Date.now();
 		let option = ret.getCodeOption();
 		let rc = ret.re_assemble(ret.currentArch, ret.currentBaseOffset, option, outBuf, errBuf, code, ret.getOptionOption());
+		if(option & ret.OUTPUT_SPLIT_BY_INSTRUCTION) {
+			
+		}
 		let now = Date.now();
 		return [rc, now - then];
 	},

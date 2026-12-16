@@ -22,7 +22,7 @@
 	/* #examples-dropdown {display: none;} */
 	#base-address-box {display: none;}
 
-	#bytes, #log, #asm {
+	#bytes, #log, #asm, #addresses {
 	    border: none;
 	}
 
