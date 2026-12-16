@@ -19,3 +19,4 @@ deploy
 *.zip
 __pycache__
 .idea
+.DS_Store

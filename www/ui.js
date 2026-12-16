@@ -118,11 +118,11 @@ function setupWidgets() {
 
 	createResizeBar(
 		document.querySelector("#panel1"),
-		document.querySelector("#right-column"),
+		document.querySelector("#panel2"),
 		document.querySelector("#hseparator")
 	);
 	createResizeBar(
-		document.querySelector("#panel2"),
+		document.querySelector("#top-row"),
 		document.querySelector("#panel3"),
 		document.querySelector("#vseparator"),
 		vertical = false
@@ -202,18 +202,66 @@ if (editor.toString() == "") {
 	editor.updateCode(ret.getExample("Hello World"));
 }
 
-function setBytes(hex_buf) {
+let asm_line_re =/^\s*(?:[a-zA-Z0-9_-]*:)?\s*([^\n;]+)?\s*(?:;[^\n]*)?$/m
+function numHex(s)
+{
+	// taken from https://stackoverflow.com/a/26784300
+    var a = s.toString(16);
+    if ((a.length % 2) > 0) {
+        a = "0" + a;
+    }
+    return a;
+}
+function toHexStr(addr) {
+	return "0x" + numHex(addr).padStart(8, "0")
+}
+function setBytes(hex_buf, orig_code) {
 	try {
+		let addr_lines = []
 		if (ret.baseOutputOption == ret.OUTPUT_AS_C_ARRAY) {
 			document.querySelector("#bytes").value = "{" + ret.get_buffer_contents(hex_buf) + "}";
 		} else {
-			document.querySelector("#bytes").value = ret.get_buffer_contents(hex_buf);
+			let base_addr = ret.currentBaseOffset
+			let base_addr_s = toHexStr(base_addr)
+			let bytes_str = ret.get_buffer_contents(hex_buf);
+			
+			if(orig_code) {
+				let addr = base_addr
+				let lines = orig_code.split('\n');
+				let bytes_lines = bytes_str.split('\n');
+				let bytes_iter = 0;
+				let bytes_out = [];
+				let i = 0;
+				while(i < lines.length) {
+					const source_line = lines[i];
+					const matches = source_line.match(asm_line_re)
+					if(! matches[1] || matches[1].trim().length == 0) {
+						bytes_out.push('')
+						// addr_lines.push(toHexStr(addr))
+						addr_lines.push('')
+					} else {
+						let trimmed_line = bytes_lines[bytes_iter].trim()
+						// let n_bytes_s = "0x" + numHex(base_addr + trimmed_line.split(/\s+/).length).padStart(8, "0")
+						let n_bytes = trimmed_line.split(/\s+/).length
+						addr_lines.push(toHexStr(addr))
+						addr += n_bytes
+						bytes_out.push(trimmed_line)
+						bytes_iter++;
+					}
+					i++;
+				}
+				bytes_str = bytes_out.join('\n')
+			}
+			document.querySelector("#bytes").value = bytes_str;
+			document.querySelector("#addresses").value = addr_lines.join('\n')
 		}
 	} catch(e) {
 		ret.log(e.toString());
 	}
 }
-
+// Idea:
+// wherever there's a line that won't be coded to an instruction in the input,
+// insert a newline in the output
 function fullAssembler(code, outBuf, errBuf, doneCallback) {
 	if (!code.endsWith("\n")) {
 		// make file valid
@@ -259,7 +307,7 @@ document.querySelector("#assemble").onclick = function() {
 			document.querySelector("#bytes").value = "";
 		} else {
 			ret.log("Assembled in " + String(time) + "us");
-			setBytes(ret.hex_buf);
+			setBytes(ret.hex_buf, code);
 		}
 	});
 }

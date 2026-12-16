@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 	<link rel="icon" href="{{TOP_LEVEL}}/favicon.ico">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	
+
 	<title>{{TITLE}}</title>
 	<meta name="title" content="{{TITLE}}">
 	<meta name="description" content="{{DESCRIPTION}}">
-	<meta name="keywords" content="online assembler,disassembler,aarch64,ARM,ARM64,x86,x86_64,RISCV,RISC-V,WebAssembly,CPU simulator,assembly language,machine code,developer tools,Thumb">
+	<meta name="keywords"
+		content="online assembler,disassembler,aarch64,ARM,ARM64,x86,x86_64,RISCV,RISC-V,WebAssembly,CPU simulator,assembly language,machine code,developer tools,Thumb">
 	<meta name="author" content="Daniel Cook">
 	<link rel="canonical" href="{{CANONICAL_URL}}">
 
@@ -61,107 +63,114 @@
 	</script>
 
 	<link rel="stylesheet" type="text/css" href="{{TOP_LEVEL}}/style.css">
-	<link rel="stylesheet" type="text/css" href="{{TOP_LEVEL}}/portrait.css"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="{{TOP_LEVEL}}/portrait.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" type="text/css" href="{{TOP_LEVEL}}/dark-theme.css" id="themelink">
 </head>
+
 <body>
-<div class="container">
-	<div class="menu" id="menu">
-		<div class="btn" id="arch-select">
-			<span id="arch-select-text">ARM64</span><img class="icon" src="{{TOP_LEVEL}}/assets/arrow_drop_down_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png">
-			<div class="dropdown-content" id="arch-dropdown-box">
-				<a href="{{SWITCH_X86}}"><button class="btn" id="switch-x86">x86</button></a>
-				<a href="{{SWITCH_ARM64}}"><button class="btn" id="switch-arm64">Arm64</button></a>
-				<a href="{{SWITCH_ARM32}}"><button class="btn" id="switch-arm32">Arm32</button></a>
-				<a href="{{SWITCH_ARM32}}?thumb"><button class="btn" id="switch-arm32thumb">Arm32 Thumb</button></a>
-				<a href="{{SWITCH_RISCV}}"><button class="btn" id="switch-riscv">RISC-V</button></a>
-				<a href="{{SWITCH_PPC}}"><button class="btn" id="switch-ppc">PowerPC</button></a>
-				<a href="{{TOP_LEVEL}}/bitbash"><button class="btn btn-green link-bitbash">Bitbash Tool</button></a>
-			</div>
-		</div>
-		<div class="btn" id="assemble" >Assemble</div>
-		<div class="btn" id="disassemble">Disassemble</div>
-		<div class="btn" id="run">Assemble and Run</div>
-		<div class="btn" id="hex-dropdown">
-			<span>Format Hex</span>
-			<div class="dropdown-content" id="hex-dropdown-box">
-				<span class="padded-block">Output as:</span>
-				<div class="radio-button" name="select_output_as">auto</div>
-				<div class="radio-button" name="select_output_as">u8</div>
-				<div class="radio-button" name="select_output_as">u32</div>
-				<div class="radio-button" name="select_output_as">C array</div>
-				<div class="radio-button" name="select_output_as">Binary</div>
-			</div>
-		</div>
-		<div class="right">
-			<div class="btn" id="examples-dropdown">
-				<span>Examples</span><img class="icon" src="{{TOP_LEVEL}}/assets/arrow_drop_down_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png">
-				<div class="dropdown-content" id="examples-dropdown-box"></div>
-			</div>
-			<div class="btn btn-green archdep-custom-dropdown" id="x86-dropdown">
-				<span>x86 Options</span>
-				<div class="dropdown-content" id="x86-dropdown-box">
-					<span class="padded-block">X86 Syntax:</span>
-					<div class="radio-button" name="x86_syntax">Intel</div>
-					<div class="radio-button" name="x86_syntax">AT&T</div>
-					<div class="radio-button" name="x86_syntax">NASM</div>
-					<div class="radio-button" name="x86_syntax">MASM</div>
-					<div class="radio-button" name="x86_syntax">GNU GAS</div>
-					<span class="padded-block">Bits:</span>
-					<div class="radio-button" name="x86_bits">64</div>
-					<div class="radio-button" name="x86_bits">32</div>
-					<div class="radio-button" name="x86_bits">16</div>
+	<div class="container">
+		<div class="menu" id="menu">
+			<div class="btn" id="arch-select">
+				<span id="arch-select-text">ARM64</span><img class="icon"
+					src="{{TOP_LEVEL}}/assets/arrow_drop_down_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png">
+				<div class="dropdown-content" id="arch-dropdown-box">
+					<a href="{{SWITCH_X86}}"><button class="btn" id="switch-x86">x86</button></a>
+					<a href="{{SWITCH_ARM64}}"><button class="btn" id="switch-arm64">Arm64</button></a>
+					<a href="{{SWITCH_ARM32}}"><button class="btn" id="switch-arm32">Arm32</button></a>
+					<a href="{{SWITCH_ARM32}}?thumb"><button class="btn" id="switch-arm32thumb">Arm32 Thumb</button></a>
+					<a href="{{SWITCH_RISCV}}"><button class="btn" id="switch-riscv">RISC-V</button></a>
+					<a href="{{SWITCH_PPC}}"><button class="btn" id="switch-ppc">PowerPC</button></a>
+					<a href="{{TOP_LEVEL}}/bitbash"><button class="btn btn-green link-bitbash">Bitbash Tool</button></a>
 				</div>
 			</div>
-			<div class="btn btn-green archdep-custom-dropdown" id="riscv-dropdown">
-				<span>RISC-V Options</span>
-				<div class="dropdown-content" id="riscv-dropdown-box">
-					<span class="padded-block">Bits:</span>
-					<div class="radio-button" name="riscv_bits">64</div>
-					<div class="radio-button" name="riscv_bits">32</div>
-
-					<span class="padded-block">Extensions:</span>
-					<!-- <div class="padded-block"> -->
-					<!-- 	<input type="checkbox" id="riscvm" name="riscvm" /> -->
-					<!-- 	<label for="riscvm">Math (M)</label> -->
-					<!-- </div> -->
-					<!-- <div class="padded-block"> -->
-					<!-- 	<input type="checkbox" id="riscva" name="riscva" /> -->
-					<!-- 	<label for="riscva">Atomic (A)</label> -->
-					<!-- </div> -->
-					<div class="padded-block">
-						<input type="checkbox" id="riscvc" name="riscvc" />
-						<label for="riscvc">Compressed (C)</label>
+			<div class="btn" id="assemble">Assemble</div>
+			<div class="btn" id="disassemble">Disassemble</div>
+			<div class="btn" id="run">Assemble and Run</div>
+			<div class="btn" id="hex-dropdown">
+				<span>Format Hex</span>
+				<div class="dropdown-content" id="hex-dropdown-box">
+					<span class="padded-block">Output as:</span>
+					<div class="radio-button" name="select_output_as">auto</div>
+					<div class="radio-button" name="select_output_as">u8</div>
+					<div class="radio-button" name="select_output_as">u32</div>
+					<div class="radio-button" name="select_output_as">C array</div>
+					<div class="radio-button" name="select_output_as">Binary</div>
+				</div>
+			</div>
+			<div class="right">
+				<div class="btn" id="examples-dropdown">
+					<span>Examples</span><img class="icon"
+						src="{{TOP_LEVEL}}/assets/arrow_drop_down_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png">
+					<div class="dropdown-content" id="examples-dropdown-box"></div>
+				</div>
+				<div class="btn btn-green archdep-custom-dropdown" id="x86-dropdown">
+					<span>x86 Options</span>
+					<div class="dropdown-content" id="x86-dropdown-box">
+						<span class="padded-block">X86 Syntax:</span>
+						<div class="radio-button" name="x86_syntax">Intel</div>
+						<div class="radio-button" name="x86_syntax">AT&T</div>
+						<div class="radio-button" name="x86_syntax">NASM</div>
+						<div class="radio-button" name="x86_syntax">MASM</div>
+						<div class="radio-button" name="x86_syntax">GNU GAS</div>
+						<span class="padded-block">Bits:</span>
+						<div class="radio-button" name="x86_bits">64</div>
+						<div class="radio-button" name="x86_bits">32</div>
+						<div class="radio-button" name="x86_bits">16</div>
 					</div>
 				</div>
-			</div>
-			<div class="btn btn-green archdep-custom-dropdown" id="ppc-dropdown">
-				<span>PowerPC Options</span>
-				<div class="dropdown-content" id="ppc-dropdown-box">
-					<span class="padded-block">Bits:</span>
-					<div class="radio-button" name="ppc_bits">64</div>
-					<div class="radio-button" name="ppc_bits">32</div>
+				<div class="btn btn-green archdep-custom-dropdown" id="riscv-dropdown">
+					<span>RISC-V Options</span>
+					<div class="dropdown-content" id="riscv-dropdown-box">
+						<span class="padded-block">Bits:</span>
+						<div class="radio-button" name="riscv_bits">64</div>
+						<div class="radio-button" name="riscv_bits">32</div>
 
-					<span class="padded-block">Endian:</span>
-					<div class="radio-button" name="ppc_endian">Big</div>
-					<div class="radio-button" name="ppc_endian">Little</div>
+						<span class="padded-block">Extensions:</span>
+						<!-- <div class="padded-block"> -->
+						<!-- 	<input type="checkbox" id="riscvm" name="riscvm" /> -->
+						<!-- 	<label for="riscvm">Math (M)</label> -->
+						<!-- </div> -->
+						<!-- <div class="padded-block"> -->
+						<!-- 	<input type="checkbox" id="riscva" name="riscva" /> -->
+						<!-- 	<label for="riscva">Atomic (A)</label> -->
+						<!-- </div> -->
+						<div class="padded-block">
+							<input type="checkbox" id="riscvc" name="riscvc" />
+							<label for="riscvc">Compressed (C)</label>
+						</div>
+					</div>
 				</div>
-			</div>
-			<div class="btn btn-green archdep-custom-dropdown" id="arm-dropdown">
-				<span>ARM Options</span>
-				<div class="dropdown-content" id="arm-dropdown-box">
-					<span class="padded-block">Endian:</span>
-					<div class="radio-button" name="arm_endian">Big</div>
-					<div class="radio-button" name="arm_endian">Little</div>
+				<div class="btn btn-green archdep-custom-dropdown" id="ppc-dropdown">
+					<span>PowerPC Options</span>
+					<div class="dropdown-content" id="ppc-dropdown-box">
+						<span class="padded-block">Bits:</span>
+						<div class="radio-button" name="ppc_bits">64</div>
+						<div class="radio-button" name="ppc_bits">32</div>
+
+						<span class="padded-block">Endian:</span>
+						<div class="radio-button" name="ppc_endian">Big</div>
+						<div class="radio-button" name="ppc_endian">Little</div>
+					</div>
 				</div>
-			</div>
-			<div class="btn" id="base-address-box">Base address: <input autocomplete="off" spellcheck="false" type="text" id="base-address" value="0x0" data-1p-ignore></div>
-			<div class="btn" id="settings-btn"><img width="24" class="icon" src="{{TOP_LEVEL}}/assets/settings_64dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png"></div>
-			<div class="btn" id="share-btn"><img width="24" class="icon" src="{{TOP_LEVEL}}/assets/share_64dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png"></div>
-			<div class="btn" id="help-dropdown">
-				<img src="{{TOP_LEVEL}}/assets/ret.png" width="30">
-				<div class="dropdown-content" id="help-dropdown-box">
-					<textarea class="editor-textarea" readonly="true" spellcheck="false" id="help-textarea">
+				<div class="btn btn-green archdep-custom-dropdown" id="arm-dropdown">
+					<span>ARM Options</span>
+					<div class="dropdown-content" id="arm-dropdown-box">
+						<span class="padded-block">Endian:</span>
+						<div class="radio-button" name="arm_endian">Big</div>
+						<div class="radio-button" name="arm_endian">Little</div>
+					</div>
+				</div>
+				<div class="btn" id="base-address-box">Base address: <input autocomplete="off" spellcheck="false"
+						type="text" id="base-address" value="0x0" data-1p-ignore></div>
+				<div class="btn" id="settings-btn"><img width="24" class="icon"
+						src="{{TOP_LEVEL}}/assets/settings_64dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png"></div>
+				<div class="btn" id="share-btn"><img width="24" class="icon"
+						src="{{TOP_LEVEL}}/assets/share_64dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png"></div>
+				<div class="btn" id="help-dropdown">
+					<img src="{{TOP_LEVEL}}/assets/ret.png" width="30">
+					<div class="dropdown-content" id="help-dropdown-box">
+						<textarea class="editor-textarea" readonly="true" spellcheck="false" id="help-textarea">
 ______ _   _ _____ _____ 
 |  ___| | | |_   _|  _  |
 | |_  | | | | | | | | | |
@@ -175,92 +184,99 @@ Shortcuts:
 F1: Assemble
 ESC: Close popup
 					</textarea>
-					<ul>
-						<li><a target="_blank" href="https://futo.tech/">FUTO</a></li>
-						<li><a target="_blank" href="https://chat.futo.tech/">FUTO public chat</a></li>
-						<li><a target="_blank" href="https://github.com/futo-org/ret">Ret source code</a></li>
-						<li><a target="_blank" href="https://github.com/futo-org/ret/releases">Download Ret</a></li>
-						<li><a target="_blank" href="https://github.com/futo-org/ret/issues">Report bugs</a></li>
-					</ul>
+						<ul>
+							<li><a target="_blank" href="https://futo.tech/">FUTO</a></li>
+							<li><a target="_blank" href="https://chat.futo.tech/">FUTO public chat</a></li>
+							<li><a target="_blank" href="https://github.com/futo-org/ret">Ret source code</a></li>
+							<li><a target="_blank" href="https://github.com/futo-org/ret/releases">Download Ret</a></li>
+							<li><a target="_blank" href="https://github.com/futo-org/ret/issues">Report bugs</a></li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
 
-	<div class="panels">
-		<div class="panel" id="panel1">
-			<div id="asm"></div>
-		</div>
-		<div class="panel" id="right-column">
-			<div id="hseparator"></div>
-			<div class="panel" id="panel2">
-				<button id="save-button">Save as binary file</button>
-				<textarea class="editor-textarea" spellcheck="false" id="bytes" placeholder="Machine code goes here"></textarea>
+		<div class="panels" style="flex-direction: column;">
+
+			<div class="panel top-row" id="top-row">
+				<textarea style="width: 10em; max-width: 10em;" class="editor-textarea syncscroll" spellcheck="false"
+					id="addresses" name="source" placeholder="asdasd"></textarea>
+				<div class="panel" id="panel1">
+					<div id="asm" class="syncscroll" name="source"></div>
+				</div>
+
+				<div class="panel" id="panel2">
+					<div id="hseparator"></div>
+					<button id="save-button">Save as binary file</button>
+					<textarea class="editor-textarea syncscroll" spellcheck="false" id="bytes" name="source"
+						placeholder="Machine code goes here"></textarea>
+				</div>
 			</div>
+
 			<div class="panel" id="panel3">
 				<div id="vseparator"></div>
-				<textarea class="editor-textarea" readonly="true" spellcheck="false" id="log" placeholder="Logs go here"></textarea>
+				<textarea class="editor-textarea" readonly="true" spellcheck="false" id="log"
+					placeholder="Logs go here"></textarea>
 			</div>
 		</div>
-	</div>
-
-	<div id="copy-popup">
-		<div class="popup-bar">
-			<p class="popup-title">Share Code as URL</p>
-			<div class="btn right" id="copy-popup-button">Close</div>
+		<div id="copy-popup">
+			<div class="popup-bar">
+				<p class="popup-title">Share Code as URL</p>
+				<div class="btn right" id="copy-popup-button">Close</div>
+			</div>
+			<textarea readonly="true" spellcheck="false" id="copy-textarea"></textarea>
 		</div>
-		<textarea readonly="true" spellcheck="false" id="copy-textarea"></textarea>
-	</div>
 
-	<div id="popup">
-		<div class="popup-bar">
-			<p class="popup-title">Settings</p>
-			<div class="btn right" id="popup-close">Close</div>
-		</div>
-		<div class="popup-content">
-			<div class="flex-container">
-				<div class="flex-child-horiz">
-					<span class="padded-block">Parse as:</span>
-					<div class="radio-button" name="select_parse_as">auto</div>
-					<div class="radio-button" name="select_parse_as">u8</div>
-					<div class="radio-button" name="select_parse_as">u16</div>
-					<div class="radio-button" name="select_parse_as">u32</div>
+		<div id="popup">
+			<div class="popup-bar">
+				<p class="popup-title">Settings</p>
+				<div class="btn right" id="popup-close">Close</div>
+			</div>
+			<div class="popup-content">
+				<div class="flex-container">
+					<div class="flex-child-horiz">
+						<span class="padded-block">Parse as:</span>
+						<div class="radio-button" name="select_parse_as">auto</div>
+						<div class="radio-button" name="select_parse_as">u8</div>
+						<div class="radio-button" name="select_parse_as">u16</div>
+						<div class="radio-button" name="select_parse_as">u32</div>
+					</div>
 				</div>
+
+				<!-- <div style="padding: 10px;"> -->
+				<!-- 	<input type="checkbox" id="usebase10" name="usebase10" /> -->
+				<!-- 	<label for="usebase10">Use Base 10?</label> -->
+				<!-- </div> -->
+
+				<div class="padded-block">
+					<input type="checkbox" id="parseccomments" name="parseccomments" />
+					<label for="parseccomments">Parse C comments in hex</label>
+				</div>
+
+				<div class="padded-block">
+					<input type="checkbox" id="splitbyinst" name="splitbyinst" />
+					<label for="splitbyinst">Split hex output by instruction</label>
+				</div>
+
+				<div class="padded-block">
+					<input type="checkbox" id="usecpp" name="usecpp" />
+					<label for="usecpp">Enable C preprocessor (tinycpp)</label>
+				</div>
+
+				<!-- <div class="padded-block"> -->
+				<!-- 	<input type="checkbox" id="usegodbolt" name="usegodbolt" /> -->
+				<!-- 	<label for="usegodbolt">Use Godbolt API as first-pass assembler</label> -->
+				<!-- </div> -->
+
+				<!-- <div style="padding: 10px;"> -->
+				<!-- 	<input type="checkbox" id="bigendian" name="bigendian" /> -->
+				<!-- 	<label for="bigendian">Big Endian mode</label> -->
+				<!-- </div> -->
 			</div>
-
-			<!-- <div style="padding: 10px;"> -->
-			<!-- 	<input type="checkbox" id="usebase10" name="usebase10" /> -->
-			<!-- 	<label for="usebase10">Use Base 10?</label> -->
-			<!-- </div> -->
-
-			<div class="padded-block">
-				<input type="checkbox" id="parseccomments" name="parseccomments" />
-				<label for="parseccomments">Parse C comments in hex</label>
-			</div>
-
-			<div class="padded-block">
-				<input type="checkbox" id="splitbyinst" name="splitbyinst" />
-				<label for="splitbyinst">Split hex output by instruction</label>
-			</div>
-
-			<div class="padded-block">
-				<input type="checkbox" id="usecpp" name="usecpp" />
-				<label for="usecpp">Enable C preprocessor (tinycpp)</label>
-			</div>
-
-			<!-- <div class="padded-block"> -->
-			<!-- 	<input type="checkbox" id="usegodbolt" name="usegodbolt" /> -->
-			<!-- 	<label for="usegodbolt">Use Godbolt API as first-pass assembler</label> -->
-			<!-- </div> -->
-
-			<!-- <div style="padding: 10px;"> -->
-			<!-- 	<input type="checkbox" id="bigendian" name="bigendian" /> -->
-			<!-- 	<label for="bigendian">Big Endian mode</label> -->
-			<!-- </div> -->
 		</div>
 	</div>
-</div>
 </body>
+<script src="{{TOP_LEVEL}}/lib/syncscroll.js"></script>
 <script src="{{TOP_LEVEL}}/lib/highlight.min.js"></script>
 <script src="{{TOP_LEVEL}}/lib/x86asm.js"></script>
 <script src="{{TOP_LEVEL}}/lib/armasm.js"></script>
@@ -269,12 +285,13 @@ ESC: Close popup
 <script src="{{TOP_LEVEL}}/ret.js"></script>
 <script src="{{TOP_LEVEL}}/ui.js"></script>
 <script>
-// emscripten js will merge with this object
-var Module = {
-	onRuntimeInitialized: function() {
-		ret.main();
-	}
-};
+	// emscripten js will merge with this object
+	var Module = {
+		onRuntimeInitialized: function () {
+			ret.main();
+		}
+	};
 </script>
 <script src="build/ret.js"></script>
+
 </html>
